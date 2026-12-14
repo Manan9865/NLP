@@ -1,0 +1,196 @@
+/* =========================================================
+   NLP in Healthcare — Interactive Topic Globe
+   Layouts:
+   • Desktop / tablet landscape  → globe left, panel right
+   • Phone / tablet portrait     → globe on top, panel as a bottom sheet
+   ========================================================= */
+:root{
+  --bg:#0b1324; --panel:#f7f5ef; --ink:#1d2433; --muted:#5b6475; --line:#d9d4c7;
+  --core:#e8b04a; --basics:#2bb3a3; --chal:#e0705a; --data:#8f7ce0; --accent:#2a6f97;
+  --header-h:58px; --sheet-h:46%;
+  --safe-b:env(safe-area-inset-bottom,0px); --safe-t:env(safe-area-inset-top,0px);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:#e8ecf4;font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{height:100dvh}
+button{font-family:inherit}
+
+/* ---------- header ---------- */
+header{height:calc(var(--header-h) + var(--safe-t));padding:var(--safe-t) 18px 0;display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,#0b1324,#13213f);border-bottom:1px solid #1f2c4a}
+header h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:19px;margin:0;white-space:nowrap}
+header h1 span{color:var(--core)}
+header .sub{font-size:12px;color:#93a0b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header .spacer{flex:1}
+
+.btn{background:#1b2a4a;border:1px solid #2c3d63;color:#e8ecf4;border-radius:9px;padding:8px 12px;font-size:14px;cursor:pointer;line-height:1;user-select:none;min-height:36px;touch-action:manipulation}
+.btn:hover{background:#24365e}
+.btn:active{transform:scale(.96)}
+.btn.on{background:var(--accent);border-color:#3b8bb8}
+.btn.lab{background:var(--basics);border-color:#3fd0bf;color:#062522;font-weight:700}
+.btn.light{background:#e9e3d3;border-color:#d4ccb6;color:var(--ink)}
+
+/* ---------- main layout ---------- */
+main{position:absolute;top:calc(var(--header-h) + var(--safe-t));bottom:0;left:0;right:0;display:flex}
+#stage{position:relative;flex:1;min-width:0;min-height:0}
+canvas{position:absolute;inset:0;display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+canvas.dragging{cursor:grabbing}
+
+.hud{position:absolute;background:rgba(14,24,46,.84);border:1px solid #23345a;border-radius:12px;padding:10px;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#zoomHud{left:14px;top:14px;width:220px}
+#zoomHud .lbl{font-size:11px;color:#93a0b8;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
+.zrow{display:flex;align-items:center;gap:6px}
+.zrow .btn{width:38px;padding:0;font-size:18px}
+.zrow input{flex:1;accent-color:var(--core);min-width:0}
+.levels{display:flex;gap:4px;margin-top:8px}
+.levels button{flex:1;white-space:nowrap;font-size:12px;padding:8px 2px;border-radius:7px;border:1px solid #2c3d63;background:#16233f;color:#b9c4d8;cursor:pointer;touch-action:manipulation}
+.levels button.active{background:var(--core);color:#2a1d00;border-color:var(--core);font-weight:700}
+
+#rotHud{left:14px;bottom:14px;display:flex;gap:6px;padding:8px}
+#rotHud .btn{width:40px;height:40px;padding:0;font-size:17px}
+#rotHud .btn.txt{width:auto;padding:0 11px;font-size:13px}
+
+#orient{position:absolute;right:14px;top:14px;font-size:12px;color:#b9c4d8;background:rgba(14,24,46,.6);padding:5px 9px;border-radius:8px}
+#orient b{color:#fff}
+#legend{position:absolute;right:14px;bottom:14px;font-size:12px;color:#c9d2e3}
+#legend div{display:flex;align-items:center;gap:7px;margin:3px 0;cursor:pointer;padding:2px 0}
+#legend i{width:11px;height:11px;border-radius:50%;display:inline-block;flex:none}
+#hint{transition:opacity .6s;position:absolute;left:50%;transform:translateX(-50%);bottom:72px;font-size:12px;color:#8592ab;text-align:center;pointer-events:none;width:90%}
+#hint .touch{display:none}
+@media (hover:none){#hint .mouse{display:none}#hint .touch{display:inline}}
+
+/* ---------- explanation panel ---------- */
+#panel{position:relative;width:460px;max-width:42vw;background:var(--panel);color:var(--ink);display:flex;flex-direction:column;border-left:1px solid #000;min-height:0}
+#sheetHandle{display:none}
+#panelHead{padding:16px 22px 12px;border-bottom:1px solid var(--line);background:#fbfaf6}
+#panelHead .crumb{font-size:11px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+#panelHead h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;margin:4px 0;line-height:1.15}
+#panelHead .lvl{display:inline-block;font-size:11px;background:#ece6d6;color:#6b5a2e;border-radius:20px;padding:3px 9px;margin-top:2px}
+#panelBody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 22px calc(30px + var(--safe-b));font-size:15px;line-height:1.6}
+#panelBody h4{font-family:Georgia,serif;font-size:16.5px;margin:20px 0 6px;color:#14324a;border-bottom:1px solid var(--line);padding-bottom:3px}
+#panelBody p{margin:8px 0}
+#panelBody ul,#panelBody ol{margin:6px 0;padding-left:22px}
+#panelBody li{margin:4px 0}
+.one{font-family:Georgia,serif;font-size:18px;line-height:1.5;color:#22304a}
+.ex,.key,.warn{padding:10px 12px;border-radius:6px;margin:12px 0;font-size:14px}
+.ex{background:#eef6f5;border-left:4px solid var(--basics)}
+.key{background:#fff6e3;border-left:4px solid var(--core)}
+.warn{background:#fdeeea;border-left:4px solid var(--chal)}
+.ex b.t,.key b.t,.warn b.t{display:block;font-size:11px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:4px}
+.ex b.t{color:#1d7d72}.key b.t{color:#9a6a0b}.warn b.t{color:#a6402c}
+code,.mono{font-family:"SFMono-Regular",Consolas,Menlo,monospace;font-size:13px;background:#ece8dc;padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:8px 0}
+table.t{border-collapse:collapse;width:100%;font-size:13.5px;min-width:420px}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:#efe9da;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:13px;border-radius:20px;padding:7px 12px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.chip:hover{background:#f0ece1}
+.glance h5{margin:14px 0 4px;font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.glance .row{padding:8px 10px;border-radius:8px;cursor:pointer;font-size:13.5px;line-height:1.45}
+.glance .row:hover{background:#efe9da}
+.glance .row.cur{background:#e9e2cf}
+.glance .row b{display:block;font-size:13.5px}
+.zoomnote{font-size:12.5px;color:var(--muted);margin-top:16px;padding-top:10px;border-top:1px dashed var(--line)}
+
+/* ---------- loading ---------- */
+#loading{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:30;text-align:center;padding:24px;transition:opacity .3s}
+#loading.hide{opacity:0;pointer-events:none}
+#loading p{color:#b9c4d8;max-width:520px;line-height:1.6}
+#loading code{background:#1b2a4a;color:#ffd98a}
+.spinner{width:42px;height:42px;border:4px solid #23345a;border-top-color:var(--core);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ---------- pipeline lab ---------- */
+#lab{position:fixed;inset:0;background:rgba(5,10,20,.72);display:none;align-items:center;justify-content:center;z-index:20}
+#lab.open{display:flex}
+#labBox{background:var(--panel);color:var(--ink);width:min(1020px,95vw);max-height:92vh;max-height:92dvh;border-radius:14px;display:flex;flex-direction:column;overflow:hidden}
+#labHead{display:flex;align-items:center;gap:10px;padding:12px 20px;border-bottom:1px solid var(--line);background:#fbfaf6}
+#labHead h3{font-family:Georgia,serif;margin:0;font-size:21px;flex:1}
+#labBody{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:16px 20px calc(26px + var(--safe-b));font-size:14px;line-height:1.55}
+#labBody .intro{margin-top:0}
+#labBody textarea{width:100%;font-family:"SFMono-Regular",Consolas,monospace;font-size:16px;padding:10px;border:1px solid #cfc8b6;border-radius:8px;background:#fff;color:var(--ink);resize:vertical}
+.opts{display:flex;flex-wrap:wrap;gap:10px 16px;margin:10px 0 4px;font-size:14px;align-items:center}
+.opts label{display:flex;align-items:center;gap:6px;min-height:36px}
+.opts input[type=checkbox]{width:20px;height:20px}
+.samples{display:flex;gap:6px;flex-wrap:wrap}
+.step{margin-top:18px}
+.step h4{font-family:Georgia,serif;font-size:16px;margin:0 0 4px;color:#14324a}
+.step .why{font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.tok{display:inline-block;font-family:"SFMono-Regular",Consolas,monospace;font-size:12.5px;background:#fff;border:1px solid #d6cfbd;border-radius:5px;padding:3px 6px;margin:2px}
+.tok.exp{background:#e3f4f1;border-color:#86cfc4}
+.tok.amb{background:#fde7e1;border-color:#eea08f}
+.tok.gone{text-decoration:line-through;opacity:.45}
+.tok.neg{background:#fde7e1;border-color:#e0705a}
+.sent{background:#fff;border:1px solid #e2dccb;border-radius:7px;padding:7px 10px;margin:4px 0;font-size:13.5px}
+.badge{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:2px 6px;margin-left:6px}
+.b-present{background:#d8f1e4;color:#1e6b46}.b-neg{background:#fbd9d0;color:#9c3220}.b-hist{background:#e6e0fa;color:#4d3ea0}.b-fam{background:#fff0c9;color:#7a5800}.b-hyp{background:#dfeaf6;color:#1f4f7a}
+
+/* =========================================================
+   STACKED LAYOUT — phones and tablets in portrait
+   (keep this query identical to STACKED_QUERY in js/app.js)
+   ========================================================= */
+@media (orientation: portrait) and (max-width: 1100px), (max-width: 599px){
+  :root{--header-h:52px}
+  header{padding-left:14px;padding-right:14px;gap:10px}
+  header h1{font-size:17px}
+  header .btn.lab{padding:8px 11px;font-size:13px}
+  main{flex-direction:column}
+  #stage{flex:1 1 auto}
+  #panel{width:100%;max-width:none;height:var(--sheet-h);flex:none;border-left:none;border-top:1px solid #000;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.35);transition:height .28s ease;margin-top:-14px;z-index:5}
+  body.sheet-dragging #panel{transition:none}
+  #sheetHandle{display:flex;justify-content:center;align-items:center;width:100%;height:24px;border:0;background:transparent;cursor:grab;touch-action:none;flex:none;padding:0}
+  #sheetHandle span{width:44px;height:5px;border-radius:3px;background:#c9c1ac}
+  #panelHead{padding:2px 18px 10px;background:var(--panel)}
+  #panelHead h2{font-size:21px}
+  #panelBody{padding:12px 18px calc(24px + var(--safe-b));font-size:15px}
+  .one{font-size:16.5px}
+
+  #zoomHud{left:10px;top:10px;width:auto;padding:8px}
+  #zoomHud .lbl{display:none}
+  .zrow{display:none}
+  .levels{margin-top:0}
+  .levels button{padding:9px 10px;font-size:12.5px;min-width:64px}
+  #rotHud{left:50%;transform:translateX(-50%);bottom:24px;padding:6px;gap:5px}
+  #rotHud .btn{width:40px;height:40px}
+  #orient{top:auto;bottom:80px;right:10px;font-size:11px}
+  #legend{display:none}
+  #hint{top:70px;bottom:auto;font-size:11.5px}
+
+  #lab{align-items:stretch}
+  #labBox{width:100%;max-height:none;height:100%;border-radius:0;padding-top:var(--safe-t)}
+  #labHead{padding:10px 14px}
+  #labHead h3{font-size:18px}
+  #labBody{padding:14px 14px calc(24px + var(--safe-b))}
+}
+/* tablets in portrait get a slightly richer HUD */
+@media (orientation: portrait) and (min-width: 600px) and (max-width: 1100px){
+  #zoomHud .lbl{display:block}
+  .zrow{display:flex;margin-bottom:8px}
+  #zoomHud{width:240px}
+  #legend{display:block;bottom:auto;top:10px}
+  #orient{bottom:84px}
+}
+/* very small phones */
+@media (max-width: 380px){
+  header .sub{display:none}
+  #rotHud .btn{width:36px;height:38px;font-size:15px}
+  #rotHud .btn.txt{padding:0 8px;font-size:12px}
+  .levels button{min-width:0;padding:8px 7px;font-size:12px}
+}
+@media (max-width: 899px){ header .sub{display:none} }
+/* short landscape phones: keep side-by-side but compact */
+@media (orientation: landscape) and (max-height: 500px){
+  :root{--header-h:44px}
+  header h1{font-size:16px}
+  #zoomHud .lbl,.zrow{display:none}
+  #zoomHud{padding:6px}
+  #legend,#hint,#orient{display:none}
+  #rotHud{bottom:8px;padding:5px}
+  #rotHud .btn{width:36px;height:36px}
+  #panel{max-width:46vw}
+  #panelHead{padding:10px 16px 8px}
+  #panelHead h2{font-size:19px}
+  #panelBody{padding:10px 16px 20px;font-size:14px}
+}
+
+#hint.gone{opacity:0}

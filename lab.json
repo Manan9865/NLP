@@ -1,0 +1,295 @@
+{
+  "samples": [
+    "Pt is a 58 y/o M with h/o T2DM & HTN, c/o SOB x3d. Denies CP. No fever but has a productive cough. Family history of MI. Started on metformin 500mg BID.",
+    "CXR shows no evidence of pneumothorax. R/o PE. Pt denies nausea, vomiting. Mother has RA. Studies of the vertebrae showed metastases.",
+    "45 y/o F with relapsing MS presents with headache x2w. No rash. On aspirin 75mg OD. Patients were started on insulin; diagnoses reviewed."
+  ],
+  "abbreviations": {
+    "pt": [
+      "patient"
+    ],
+    "pts": [
+      "patients"
+    ],
+    "y/o": [
+      "year-old"
+    ],
+    "yo": [
+      "year-old"
+    ],
+    "h/o": [
+      "history of"
+    ],
+    "c/o": [
+      "complains of"
+    ],
+    "s/p": [
+      "status post"
+    ],
+    "w/o": [
+      "without"
+    ],
+    "r/o": [
+      "rule out"
+    ],
+    "t2dm": [
+      "type 2 diabetes mellitus"
+    ],
+    "dm": [
+      "diabetes mellitus"
+    ],
+    "htn": [
+      "hypertension"
+    ],
+    "sob": [
+      "shortness of breath"
+    ],
+    "cp": [
+      "chest pain",
+      "cerebral palsy"
+    ],
+    "ms": [
+      "multiple sclerosis",
+      "mitral stenosis",
+      "morphine sulfate"
+    ],
+    "ra": [
+      "rheumatoid arthritis",
+      "right atrium",
+      "room air"
+    ],
+    "pe": [
+      "pulmonary embolism",
+      "physical examination",
+      "pleural effusion"
+    ],
+    "mi": [
+      "myocardial infarction"
+    ],
+    "od": [
+      "once daily",
+      "right eye"
+    ],
+    "bid": [
+      "twice daily"
+    ],
+    "tid": [
+      "three times daily"
+    ],
+    "tds": [
+      "three times daily"
+    ],
+    "prn": [
+      "as needed"
+    ],
+    "cxr": [
+      "chest x-ray"
+    ],
+    "bp": [
+      "blood pressure"
+    ],
+    "hr": [
+      "heart rate"
+    ],
+    "dx": [
+      "diagnosis"
+    ],
+    "hx": [
+      "history"
+    ],
+    "fhx": [
+      "family history"
+    ],
+    "&": [
+      "and"
+    ],
+    "mg": [
+      "mg"
+    ]
+  },
+  "stopWords": [
+    "a",
+    "an",
+    "the",
+    "of",
+    "on",
+    "in",
+    "at",
+    "to",
+    "for",
+    "with",
+    "and",
+    "or",
+    "is",
+    "are",
+    "was",
+    "were",
+    "be",
+    "been",
+    "has",
+    "have",
+    "had",
+    "this",
+    "that",
+    "these",
+    "those",
+    "by",
+    "as",
+    "from",
+    "it",
+    "its",
+    "his",
+    "her",
+    "their",
+    "which",
+    "who"
+  ],
+  "negationWords": [
+    "no",
+    "not",
+    "without",
+    "denies",
+    "denied",
+    "nor",
+    "negative"
+  ],
+  "concepts": [
+    [
+      "type 2 diabetes mellitus",
+      "Problem"
+    ],
+    [
+      "diabetes mellitus",
+      "Problem"
+    ],
+    [
+      "hypertension",
+      "Problem"
+    ],
+    [
+      "shortness of breath",
+      "Symptom"
+    ],
+    [
+      "chest pain",
+      "Symptom"
+    ],
+    [
+      "fever",
+      "Symptom"
+    ],
+    [
+      "cough",
+      "Symptom"
+    ],
+    [
+      "headache",
+      "Symptom"
+    ],
+    [
+      "nausea",
+      "Symptom"
+    ],
+    [
+      "vomiting",
+      "Symptom"
+    ],
+    [
+      "rash",
+      "Finding"
+    ],
+    [
+      "pneumothorax",
+      "Finding"
+    ],
+    [
+      "pulmonary embolism",
+      "Problem"
+    ],
+    [
+      "myocardial infarction",
+      "Problem"
+    ],
+    [
+      "rheumatoid arthritis",
+      "Problem"
+    ],
+    [
+      "multiple sclerosis",
+      "Problem"
+    ],
+    [
+      "metastases",
+      "Finding"
+    ],
+    [
+      "metformin",
+      "Drug"
+    ],
+    [
+      "aspirin",
+      "Drug"
+    ],
+    [
+      "insulin",
+      "Drug"
+    ]
+  ],
+  "negationTriggers": [
+    "no evidence of",
+    "negative for",
+    "denies",
+    "denied",
+    "without",
+    "no",
+    "not"
+  ],
+  "terminators": [
+    "but",
+    "however",
+    "although",
+    "except",
+    "though"
+  ],
+  "lemmaLexicon": {
+    "is": "be",
+    "was": "be",
+    "were": "be",
+    "are": "be",
+    "been": "be",
+    "has": "have",
+    "had": "have",
+    "denies": "deny",
+    "denied": "deny",
+    "complains": "complain",
+    "started": "start",
+    "showed": "show",
+    "shows": "show",
+    "diagnoses": "diagnosis",
+    "metastases": "metastasis",
+    "vertebrae": "vertebra",
+    "bacteria": "bacterium",
+    "emboli": "embolus",
+    "bronchi": "bronchus",
+    "ova": "ovum",
+    "days": "day",
+    "weeks": "week",
+    "patients": "patient",
+    "studies": "study",
+    "women": "woman",
+    "children": "child",
+    "feet": "foot",
+    "teeth": "tooth",
+    "better": "good",
+    "diabetes": "diabetes",
+    "mellitus": "mellitus",
+    "presents": "present",
+    "reviewed": "review",
+    "relapsing": "relapse",
+    "productive": "productive",
+    "history": "history",
+    "lungs": "lung",
+    "kidneys": "kidney",
+    "infections": "infection"
+  }
+}

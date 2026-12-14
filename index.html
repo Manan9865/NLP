@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive globe for learning Natural Language Processing in Healthcare: preprocessing, tokenization, stemming, lemmatization, clinical text challenges and types of healthcare data.">
+<meta name="theme-color" content="#0b1324">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>NLP in Healthcare — Interactive Topic Globe</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon.svg">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <h1>NLP in <span>Healthcare</span></h1>
+  <div class="sub" id="subtitle"></div>
+  <div class="spacer"></div>
+  <button class="btn lab" id="openLab" title="Run a clinical sentence through an NLP pipeline">Pipeline&nbsp;Lab</button>
+</header>
+
+<main id="main">
+  <section id="stage">
+    <canvas id="globe" aria-label="Rotatable globe of NLP in healthcare topics"></canvas>
+
+    <div class="hud" id="zoomHud">
+      <div class="lbl">Zoom = depth of explanation</div>
+      <div class="zrow">
+        <button class="btn" id="zOut" aria-label="Zoom out">−</button>
+        <input type="range" id="zSlider" min="0.7" max="2.3" step="0.01" value="0.9" aria-label="Zoom level">
+        <button class="btn" id="zIn" aria-label="Zoom in">+</button>
+      </div>
+      <div class="levels" role="tablist" aria-label="Explanation depth">
+        <button data-z="0.9">One-liner</button>
+        <button data-z="1.35">Brief</button>
+        <button data-z="1.95">In-depth</button>
+      </div>
+    </div>
+
+    <div class="hud" id="rotHud" aria-label="Rotate the globe">
+      <button class="btn" data-rot="left" aria-label="Turn left">←</button>
+      <button class="btn" data-rot="up" aria-label="Tilt up">↑</button>
+      <button class="btn" data-rot="down" aria-label="Tilt down">↓</button>
+      <button class="btn" data-rot="right" aria-label="Turn right">→</button>
+      <button class="btn" data-rot="flip" aria-label="Flip upside down" title="Flip upside down">⟲</button>
+      <button class="btn txt" id="spinBtn" aria-pressed="false">Spin</button>
+      <button class="btn txt" id="resetBtn">Reset</button>
+    </div>
+
+    <div id="orient">Orientation: <b id="orientTxt">Upright</b></div>
+    <div class="hud" id="legend"></div>
+    <div id="hint"><span class="mouse">Drag to rotate in any direction · scroll to zoom · click a topic to bring it to the front</span><span class="touch">Drag to rotate · pinch to zoom · tap a topic</span></div>
+  </section>
+
+  <aside id="panel" aria-live="polite">
+    <button id="sheetHandle" aria-label="Expand or collapse explanation panel"><span></span></button>
+    <div id="panelHead"></div>
+    <div id="panelBody"></div>
+  </aside>
+</main>
+
+<div id="loading"><div class="spinner"></div><p id="loadMsg">Loading topics…</p></div>
+
+<div id="lab" role="dialog" aria-modal="true" aria-labelledby="labTitle">
+  <div id="labBox">
+    <div id="labHead">
+      <h3 id="labTitle">Pipeline Lab</h3>
+      <button class="btn light" id="closeLab">Close ✕</button>
+    </div>
+    <div id="labBody">
+      <p class="intro">Edit the note below and every step updates live. This is a small teaching pipeline: dictionary rules, a Porter-style stemmer and a mini-lexicon lemmatizer. Real clinical systems use far larger lexicons, ontologies and trained models.</p>
+      <textarea id="labText" rows="4" spellcheck="false"></textarea>
+      <div class="opts">
+        <label><input type="checkbox" id="optStop" checked> Remove stop-words</label>
+        <label><input type="checkbox" id="optKeepNeg" checked> Keep negation words</label>
+        <span class="samples"><button class="btn light" data-sample="0">Sample 1</button><button class="btn light" data-sample="1">Sample 2</button><button class="btn light" data-sample="2">Sample 3</button></span>
+      </div>
+      <div id="labOut"></div>
+    </div>
+  </div>
+</div>
+
+<script src="js/lab.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

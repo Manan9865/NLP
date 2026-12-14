@@ -1,0 +1,9 @@
+{
+  "name": "NLP in Healthcare — Interactive Topic Globe",
+  "short_name": "NLP Health",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1324",
+  "theme_color": "#0b1324",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
